@@ -2,7 +2,7 @@ package entity;
 
 import java.util.*;
 
-public class DietaryPreferences {
+public class DietaryPreferences implements DietaryRestrictions {
     private final Set<String> allergies = new HashSet<>();
     private final boolean vegan;
     private final int minCalories;
@@ -25,7 +25,9 @@ public class DietaryPreferences {
     /** Substring match, so "peanut" catches "peanut butter". */
     public boolean isAllergicTo(Ingredient ingredient) {
         for (String a : allergies) {
-            if (ingredient.getName().contains(a)) return true;
+            if (ingredient.getName().contains(a)) {
+                return true;
+            }
         }
         return false;
     }
@@ -37,8 +39,20 @@ public class DietaryPreferences {
         return c >= minCalories && c <= maxCalories;
     }
 
-    public Set<String> getAllergies() { return new HashSet<>(allergies); }
-    public boolean isVegan() { return vegan; }
-    public int getMinCalories() { return minCalories; }
-    public int getMaxCalories() { return maxCalories; }
+    public Set<String> getAllergies() {
+        return new HashSet<>(allergies);
+    }
+    @Override
+    public Set<String> getRestrictions() {
+        return new HashSet<>(allergies);
+    }
+    public boolean isVegan() {
+        return vegan;
+    }
+    public int getMinCalories() {
+        return minCalories;
+    }
+    public int getMaxCalories() {
+        return maxCalories;
+    }
 }
