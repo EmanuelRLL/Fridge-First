@@ -7,7 +7,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Comparator;
 
-public class RecommendRecipeInteractor {
+public class RecommendRecipeInteractor implements RecommendRecipeInputBoundary{
 
   // Defines the recommendation criteria.
   private static final int MAX_MISSING_INGREDIENTS = 2;
@@ -15,11 +15,15 @@ public class RecommendRecipeInteractor {
   private static final double CALORIE_WEIGHT = 10.0;
 
   private final RecommendRecipeDataAccessInterface dataAccess;
+  private final RecommendRecipeOutputBoundary presenter;
 
-  // Initializes the interactor with a data access object.
+  // Initializes the interactor with data access and presenter.
   public RecommendRecipeInteractor(
-      RecommendRecipeDataAccessInterface dataAccess) {
+      RecommendRecipeDataAccessInterface dataAccess,
+      RecommendRecipeOutputBoundary presenter) {
+
     this.dataAccess = dataAccess;
+    this.presenter = presenter;
   }
 
   // Checks whether a recipe satisfies the user's requirements.
@@ -62,7 +66,7 @@ public class RecommendRecipeInteractor {
   }
 
   // Retrieves, filters, ranks and selects the top five recipes.
-  public List<Recipe> execute(RecommendRecipeInputData input)
+  public List<Recipe> recommendRecipes(RecommendRecipeInputData input)
       throws IOException, InterruptedException {
 
     double targetCalories = input.getTargetCalories();
@@ -90,6 +94,38 @@ public class RecommendRecipeInteractor {
                 Recipe::getMissingIngredientCount))
         .limit(MAX_RECOMMENDATIONS)
         .toList();
+  }
+
+  // Executes recommendations and sends the results to the presenter.
+  @Override
+  public void execute(RecommendRecipeInputData input) {
+
+    if (input.getPantry().getIngredients().isEmpty()) {
+      presenter.prepareFailView("Please add ingredients to your pantry.");
+      return;
+    }
+
+    try {
+      List<Recipe> recipes = recommendRecipes(input);
+
+      if (recipes.isEmpty()) {
+        presenter.prepareFailView("No matching recipes found.");
+        return;
+      }
+
+      presenter.prepareSuccessView(
+          new RecommendRecipeOutputData(recipes));
+
+    } catch (IOException e) {
+      presenter.prepareFailView("API request failed. Please try again.");
+
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      presenter.prepareFailView("Request interrupted. Please try again.");
+
+    } catch (IllegalArgumentException e) {
+      presenter.prepareFailView(e.getMessage());
+    }
   }
 }
 
