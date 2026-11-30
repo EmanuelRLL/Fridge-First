@@ -21,7 +21,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class SpoonacularRecipeDataAccessObject {
+import use_case.recommend_recipe.RecommendRecipeDataAccessInterface;
+
+public class SpoonacularRecipeDataAccessObject implements RecommendRecipeDataAccessInterface{
 
   private static final String BASE_URL =
       "https://api.spoonacular.com/recipes";
