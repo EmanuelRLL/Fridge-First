@@ -33,7 +33,8 @@ public class DietaryPreferences {
     /** Policy: recipes with unknown calories are allowed (UI can flag them). */
     public boolean allowsCalories(Recipe recipe) {
         if (!recipe.hasCalories()) return true;
-        int c = recipe.getCalories();
+        // Changed to double to support decimal calories
+        double c = recipe.getCalories();
         return c >= minCalories && c <= maxCalories;
     }
 
