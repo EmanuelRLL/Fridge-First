@@ -42,3 +42,5 @@ build/
 
 ### Secrets ###
 .env
+### App data ###
+pantry.json
