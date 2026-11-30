@@ -62,4 +62,25 @@ public class Recipe {
   public boolean hasCalories() {
     return calories != null;
   }
+
+  // Compares recipes based on their unique Spoonacular IDs.
+  @Override
+  public boolean equals(Object obj) {
+    if (this == obj) {
+      return true;
+    }
+
+    if (!(obj instanceof Recipe)) {
+      return false;
+    }
+
+    Recipe other = (Recipe) obj;
+    return this.id == other.id;
+  }
+
+  // Generates a hash code based on the recipe ID.
+  @Override
+  public int hashCode() {
+    return Integer.hashCode(id);
+  }
 }
