@@ -1,8 +1,8 @@
 package view.set_preferences;
 
-import interface_adapter.set_preferences.SetPreferencesController;
-import interface_adapter.set_preferences.SetPreferencesState;
-import interface_adapter.set_preferences.SetPreferencesViewModel;
+import interface_adapter.set_preferences.setPreferencesController;
+import interface_adapter.set_preferences.setPreferencesState;
+import interface_adapter.set_preferences.setPreferencesViewModel;
 
 import javax.swing.*;
 import java.beans.PropertyChangeEvent;
