@@ -20,9 +20,6 @@
             <artifactId>json</artifactId>
             <version>20240303</version>
         </dependency>
-    </dependencies>
-
-    <dependencies>
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
