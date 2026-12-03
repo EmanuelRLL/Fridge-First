@@ -114,3 +114,4 @@ public class setPreferencesView extends JPanel implements PropertyChangeListener
         messageLabel.setText(state.getMessage());
     }
 }
+
