@@ -1,4 +1,4 @@
-package view;
+package view.set_preferences;
 
 import interface_adapter.set_preferences.setPreferencesController;
 import interface_adapter.set_preferences.setPreferencesState;
