@@ -44,3 +44,4 @@ build/
 .env
 ### App data ###
 pantry.json
+favourites.json
