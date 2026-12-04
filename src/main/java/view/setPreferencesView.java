@@ -1,4 +1,4 @@
-package view.set_preferences;
+package view;
 
 import interface_adapter.set_preferences.setPreferencesController;
 import interface_adapter.set_preferences.setPreferencesState;
@@ -112,5 +112,43 @@ public class setPreferencesView extends JPanel implements PropertyChangeListener
 
         errorLabel.setText(state.getError());
         messageLabel.setText(state.getMessage());
+    }
+    /**
+     * Displays previously saved dietary preferences.
+     */
+    /**
+     * Displays previously saved dietary preferences.
+     */
+    public void showSaved(Set<String> allergies,
+                          boolean vegan,
+                          int minCalories,
+                          int maxCalories) {
+
+        // Restore the allergy checkboxes.
+        dairyBox.setSelected(allergies.contains("dairy"));
+        eggBox.setSelected(allergies.contains("egg"));
+        peanutBox.setSelected(allergies.contains("peanut"));
+        soyBox.setSelected(allergies.contains("soy"));
+        wheatBox.setSelected(allergies.contains("wheat"));
+
+        // Create a copy of the saved allergies.
+        Set<String> otherAllergies = new HashSet<>(allergies);
+
+        // Remove allergies already represented by checkboxes.
+        otherAllergies.remove("dairy");
+        otherAllergies.remove("egg");
+        otherAllergies.remove("peanut");
+        otherAllergies.remove("soy");
+        otherAllergies.remove("wheat");
+
+        // Display the remaining allergies in the text field.
+        otherField.setText(String.join(", ", otherAllergies));
+
+        // Restore the vegan preference.
+        veganBox.setSelected(vegan);
+
+        // Restore the calorie preferences per recipe.
+        minField.setText(String.valueOf(minCalories));
+        maxField.setText(String.valueOf(maxCalories));
     }
 }
