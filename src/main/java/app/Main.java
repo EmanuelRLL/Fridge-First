@@ -1,4 +1,9 @@
 package app;
+import interface_adapter.recommend_recipe.*;
+import use_case.recommend_recipe.*;
+import view.RecommendRecipeView;
+import data_access.SpoonacularRecipeDataAccessObject;
+
 import data_access.JsonFavouritesDataAccessObject;
 
 import data_access.JsonPantryDataAccessObject;
@@ -22,9 +27,10 @@ import use_case.set_preferences.*;
 
 import view.FavouritesView;
 import view.PantryView;
-import view.setPreferencesView;
+import view.set_preferences.setPreferencesView;
 
 import javax.swing.*;
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,6 +43,8 @@ public class Main {
             new FilePreferencesDataAccessObject("preferences.properties");
     private static final JsonFavouritesDataAccessObject favouritesDAO =
             new JsonFavouritesDataAccessObject("favourites.json");
+    private static final SpoonacularRecipeDataAccessObject recipeDAO =
+            new SpoonacularRecipeDataAccessObject();
 
 
     // Initializes the pantry use cases and view.
@@ -144,6 +152,83 @@ public class Main {
 
         return view;
     }
+    private static JPanel startRecommendRecipe() {
+
+        // Create the view model and view.
+        RecommendRecipeViewModel viewModel =
+                new RecommendRecipeViewModel();
+
+        RecommendRecipeView view =
+                new RecommendRecipeView(viewModel);
+
+        // Create the presenter.
+        RecommendRecipePresenter presenter =
+                new RecommendRecipePresenter(viewModel);
+
+        // Create the interactor.
+        RecommendRecipeInputBoundary interactor =
+                new RecommendRecipeInteractor(recipeDAO, presenter);
+
+        // Create the controller.
+        RecommendRecipeController controller =
+                new RecommendRecipeController(interactor);
+
+        // Create input components.
+        JTextField targetCaloriesField = new JTextField(6);
+        JButton recommendButton = new JButton("Recommend Recipes");
+
+        // Create a panel containing the input components.
+        JPanel inputPanel = new JPanel();
+
+        inputPanel.add(new JLabel("Target calories per serving:"));
+        inputPanel.add(targetCaloriesField);
+        inputPanel.add(recommendButton);
+
+        // Execute the use case when the button is clicked.
+        recommendButton.addActionListener(e -> {
+            try {
+                DietaryPreferences preferences =
+                        preferencesDAO.getPreferences();
+
+                // Check whether preferences have been saved.
+                if (preferences == null) {
+                    JOptionPane.showMessageDialog(
+                            view, "Please save your dietary preferences first.");
+                    return;
+                }
+
+                double targetCalories =
+                        Double.parseDouble(targetCaloriesField.getText());
+
+                controller.execute(
+                        pantryDAO.getPantry(),
+                        preferences,
+                        targetCalories
+                );
+
+            } catch (NumberFormatException exception) {
+                JOptionPane.showMessageDialog(
+                        view, "Please enter a valid number.");
+
+            } catch (InterruptedException exception) {
+                Thread.currentThread().interrupt();
+                JOptionPane.showMessageDialog(
+                        view, "Request interrupted.");
+
+            } catch (java.io.IOException exception) {
+                JOptionPane.showMessageDialog(
+                        view, "Could not retrieve recipes.");
+            }
+        });
+
+        // Combine the controls with the recommendation view.
+        JPanel panel = new JPanel(new BorderLayout());
+
+        panel.add(inputPanel, BorderLayout.NORTH);
+        panel.add(view, BorderLayout.CENTER);
+
+        return panel;
+    }
 
     public static void main(String[] args) {
 
@@ -159,6 +244,7 @@ public class Main {
             tabs.addTab("Pantry", startPantry());
             tabs.addTab("Preferences", startPreferences());
             tabs.addTab("Favourites", startFavourites());
+            tabs.addTab("Recommend Recipe", startRecommendRecipe());
 
             frame.setContentPane(tabs);
             frame.setSize(600, 500);

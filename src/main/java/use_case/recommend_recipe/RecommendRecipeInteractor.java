@@ -117,8 +117,11 @@ public class RecommendRecipeInteractor implements RecommendRecipeInputBoundary{
           new RecommendRecipeOutputData(recipes));
 
     } catch (IOException e) {
-      presenter.prepareFailView("API request failed. Please try again.");
+      e.printStackTrace();
 
+      presenter.prepareFailView(
+              "API request failed: " + e.getMessage()
+      );
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
       presenter.prepareFailView("Request interrupted. Please try again.");
