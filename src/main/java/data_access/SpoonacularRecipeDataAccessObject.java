@@ -72,8 +72,12 @@ public class SpoonacularRecipeDataAccessObject implements RecommendRecipeDataAcc
     );
 
     if (response.statusCode() != 200) {
+
+      System.err.println("Status code: " + response.statusCode());
+      System.err.println("Response: " + response.body());
+
       throw new IOException(
-          "Spoonacular API error: " + response.statusCode());
+              "Spoonacular API error: " + response.statusCode());
     }
 
     return JsonParser.parseString(response.body());
