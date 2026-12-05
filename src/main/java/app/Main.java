@@ -22,7 +22,7 @@ import use_case.set_preferences.*;
 
 import view.FavouritesView;
 import view.PantryView;
-import view.setPreferencesView;
+import view.set_preferences.setPreferencesView;
 
 import javax.swing.*;
 import java.util.ArrayList;
