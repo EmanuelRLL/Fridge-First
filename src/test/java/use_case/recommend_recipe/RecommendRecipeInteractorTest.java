@@ -193,7 +193,7 @@ class RecommendRecipeInteractorTest {
           @Override
           public void prepareFailView(String message) {
             assertEquals(
-                "API request failed. Please try again.",
+                    "API request failed: API failure",
                 message);
           }
         };
