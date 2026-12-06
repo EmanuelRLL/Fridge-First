@@ -155,6 +155,8 @@ public class Main {
                 new FavouritesController(interactor);
 
         view.setController(controller);
+        viewModel.getState().setFavourites(favouritesDAO.getAll());
+        viewModel.firePropertyChanged();
 
         return view;
     }
@@ -260,7 +262,7 @@ public class Main {
                     Recipe selectedRecipe =
                             recommendRecipeView.getSelectedRecipe();
 
-                    favouritesView.setSelectedRecipe(selectedRecipe);
+                    favouritesView.showRecipe(selectedRecipe);
                 }
             });
 
