@@ -1,30 +1,28 @@
 package interface_adapter.set_preferences;
 
 import org.junit.jupiter.api.Test;
-import use_case.set_preferences.setPreferencesInputBoundary;
-import use_case.set_preferences.setPreferencesInputData;
+import use_case.set_preferences.SetPreferencesInputBoundary;
+import use_case.set_preferences.SetPreferencesInputData;
 
 import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class setPreferencesControllerTest {
 
     @Test
     void passesRawValuesToTheInputBoundary() {
 
-        setPreferencesInputData[] captured =
-                new setPreferencesInputData[1];
+        SetPreferencesInputData[] captured =
+                new SetPreferencesInputData[1];
 
 
-
-        setPreferencesInputBoundary fake =
+        SetPreferencesInputBoundary fake =
                 data -> captured[0] = data;
 
 
-
-
-        new setPreferencesController(fake)
+        new SetPreferencesController(fake)
                 .execute(Set.of("egg"), true, "100", "500");
 
 
@@ -32,9 +30,6 @@ class setPreferencesControllerTest {
         assertTrue(captured[0].isVegan());
         assertEquals("100", captured[0].getMinCalories());
         assertEquals("500", captured[0].getMaxCalories());
-
-
-
 
 
     }

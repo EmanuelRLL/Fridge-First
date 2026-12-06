@@ -10,6 +10,8 @@ public interface FavouritesInputBoundary {
 
     void remove(Recipe recipe);
 
-    /** Returns true if the recipe is already saved as a favourite. */
+    /**
+     * Returns true if the recipe is already saved as a favourite.
+     */
     boolean isFavourite(Recipe recipe);
 }

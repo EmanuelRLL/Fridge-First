@@ -5,8 +5,16 @@ import interface_adapter.manage_pantry.PantryViewModel;
 import interface_adapter.manage_pantry.PantryViewModelListener;
 import interface_adapter.manage_pantry.RemoveIngredientController;
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.DefaultListModel;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import java.awt.BorderLayout;
+import java.awt.Color;
 
 public class PantryView extends JPanel implements PantryViewModelListener {
     private final PantryViewModel pantryViewModel;
@@ -25,7 +33,8 @@ public class PantryView extends JPanel implements PantryViewModelListener {
         this.pantryViewModel = pantryViewModel;
         this.pantryViewModel.addListener(this);
 
-        addButton.addActionListener(event -> addIngredientController.execute(ingredientField.getText()));
+        addButton.addActionListener(
+                event -> addIngredientController.execute(ingredientField.getText()));
         removeButton.addActionListener(event -> {
             String name = ingredientList.getSelectedValue();
             if (name == null) {
@@ -34,7 +43,7 @@ public class PantryView extends JPanel implements PantryViewModelListener {
             removeIngredientController.execute(name);
         });
 
-        ingredientField.addActionListener(event-> addButton.doClick());
+        ingredientField.addActionListener(event -> addButton.doClick());
         JPanel inputPanel = new JPanel();
         inputPanel.add(new JLabel("Ingredient:"));
         inputPanel.add(ingredientField);
@@ -50,16 +59,19 @@ public class PantryView extends JPanel implements PantryViewModelListener {
         add(new JScrollPane(ingredientList), BorderLayout.CENTER);
         add(bottomPanel, BorderLayout.SOUTH);
     }
+
     public void setAddIngredientController(AddIngredientController controller) {
         this.addIngredientController = controller;
     }
+
     public void setRemoveIngredientController(RemoveIngredientController controller) {
         this.removeIngredientController = controller;
     }
+
     @Override
     public void stateChanged() {
         listModel.clear();
-        for (String i:this.pantryViewModel.getIngredients()){
+        for (String i : this.pantryViewModel.getIngredients()) {
             listModel.addElement(i);
         }
         String error = pantryViewModel.getError();

@@ -1,24 +1,25 @@
 package interface_adapter.set_preferences;
 
 import org.junit.jupiter.api.Test;
-import use_case.set_preferences.setPreferencesOutputData;
+import use_case.set_preferences.SetPreferencesOutputData;
 
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class setPreferencesPresenterTest {
 
     @Test
     void successFillsStateAndClearsError() {
-        setPreferencesViewModel vm = new setPreferencesViewModel();
+        SetPreferencesViewModel vm = new SetPreferencesViewModel();
         vm.getState().setError("old error");
 
-        new setPreferencesPresenter(vm).prepareSuccessView(
-                new setPreferencesOutputData(Set.of("soy"), true, 100, 900));
+        new SetPreferencesPresenter(vm).prepareSuccessView(
+                new SetPreferencesOutputData(Set.of("soy"), true, 100, 900));
 
-        setPreferencesState s = vm.getState();
+        SetPreferencesState s = vm.getState();
 
         assertEquals("Preferences saved.", s.getMessage());
         assertEquals("", s.getError());
@@ -30,10 +31,10 @@ class setPreferencesPresenterTest {
 
     @Test
     void failureSetsErrorAndClearsMessage() {
-        setPreferencesViewModel vm = new setPreferencesViewModel();
+        SetPreferencesViewModel vm = new SetPreferencesViewModel();
         vm.getState().setMessage("old message");
 
-        new setPreferencesPresenter(vm).prepareFailView("bad input");
+        new SetPreferencesPresenter(vm).prepareFailView("bad input");
 
         assertEquals("bad input", vm.getState().getError());
         assertEquals("", vm.getState().getMessage());
@@ -41,18 +42,18 @@ class setPreferencesPresenterTest {
 
     @Test
     void viewIsNotifiedOnSuccessAndFailure() {
-        setPreferencesViewModel vm = new setPreferencesViewModel();
+        SetPreferencesViewModel vm = new SetPreferencesViewModel();
 
         AtomicInteger notifications = new AtomicInteger();
 
         vm.addPropertyChangeListener(
                 evt -> notifications.incrementAndGet());
 
-        setPreferencesPresenter presenter =
-                new setPreferencesPresenter(vm);
+        SetPreferencesPresenter presenter =
+                new SetPreferencesPresenter(vm);
 
         presenter.prepareSuccessView(
-                new setPreferencesOutputData(Set.of(), false, 0, 10));
+                new SetPreferencesOutputData(Set.of(), false, 0, 10));
 
         presenter.prepareFailView("oops");
 

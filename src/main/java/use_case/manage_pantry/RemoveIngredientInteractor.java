@@ -9,11 +9,13 @@ import java.util.List;
 public class RemoveIngredientInteractor implements RemoveIngredientInputBoundary {
     private final ManagePantryDataAccessInterface pantryDataAccessObject;
     private final RemoveIngredientOutputBoundary removeIngredientPresenter;
+
     public RemoveIngredientInteractor(ManagePantryDataAccessInterface pantryDataAccessObject,
-                                   RemoveIngredientOutputBoundary removeIngredientPresenter) {
+                                      RemoveIngredientOutputBoundary removeIngredientPresenter) {
         this.pantryDataAccessObject = pantryDataAccessObject;
         this.removeIngredientPresenter = removeIngredientPresenter;
     }
+
     @Override
     public void execute(RemoveIngredientInputData inputData) {
         String ingredientName = inputData.getIngredientName();
@@ -24,7 +26,8 @@ public class RemoveIngredientInteractor implements RemoveIngredientInputBoundary
         Ingredient ingredient = new Ingredient(ingredientName);
         Pantry currentPantry = pantryDataAccessObject.getPantry();
         if (!currentPantry.remove(ingredient)) {
-            removeIngredientPresenter.prepareFailView(ingredient.getName() + " is not in your pantry.");
+            removeIngredientPresenter.prepareFailView(
+                    ingredient.getName() + " is not in your pantry.");
             return;
         }
         pantryDataAccessObject.savePantry(currentPantry);
@@ -32,7 +35,8 @@ public class RemoveIngredientInteractor implements RemoveIngredientInputBoundary
         for (Ingredient i : currentPantry.getIngredients()) {
             names.add(i.getName());
         }
-        RemoveIngredientOutputData outputData = new RemoveIngredientOutputData(ingredient.getName(), names);
+        RemoveIngredientOutputData outputData =
+                new RemoveIngredientOutputData(ingredient.getName(), names);
         removeIngredientPresenter.prepareSuccessView(outputData);
     }
 }

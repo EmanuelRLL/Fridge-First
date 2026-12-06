@@ -9,11 +9,13 @@ import java.util.List;
 public class AddIngredientInteractor implements AddIngredientInputBoundary {
     private final ManagePantryDataAccessInterface pantryDataAccessObject;
     private final AddIngredientOutputBoundary addIngredientPresenter;
+
     public AddIngredientInteractor(ManagePantryDataAccessInterface pantryDataAccessObject,
                                    AddIngredientOutputBoundary addIngredientPresenter) {
         this.pantryDataAccessObject = pantryDataAccessObject;
         this.addIngredientPresenter = addIngredientPresenter;
     }
+
     @Override
     public void execute(AddIngredientInputData inputData) {
         String ingredientName = inputData.getIngredientName();
@@ -24,7 +26,8 @@ public class AddIngredientInteractor implements AddIngredientInputBoundary {
         Ingredient ingredient = new Ingredient(ingredientName);
         Pantry currentPantry = pantryDataAccessObject.getPantry();
         if (!currentPantry.add(ingredient)) {
-            addIngredientPresenter.prepareFailView(ingredient.getName() + " is already in your pantry.");
+            addIngredientPresenter.prepareFailView(
+                    ingredient.getName() + " is already in your pantry.");
             return;
         }
         pantryDataAccessObject.savePantry(currentPantry);
@@ -32,7 +35,8 @@ public class AddIngredientInteractor implements AddIngredientInputBoundary {
         for (Ingredient i : currentPantry.getIngredients()) {
             names.add(i.getName());
         }
-        AddIngredientOutputData outputData = new AddIngredientOutputData(ingredient.getName(), names);
+        AddIngredientOutputData outputData =
+                new AddIngredientOutputData(ingredient.getName(), names);
         addIngredientPresenter.prepareSuccessView(outputData);
     }
 }

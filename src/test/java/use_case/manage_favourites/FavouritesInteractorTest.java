@@ -73,12 +73,16 @@ class FavouritesInteractorTest {
         }
     }
 
-    /** Makes a simple recipe for the tests. */
+    /**
+     * Makes a simple recipe for the tests.
+     */
     private static Recipe makeRecipe(int id, String title) {
         return new Recipe(id, title, 207.0, List.of(), List.of(), List.of(), false);
     }
 
-    /** Builds the real FavouritesInteractor. */
+    /**
+     * Builds the real FavouritesInteractor.
+     */
     private static FavouritesInteractor makeInteractor(InMemoryFavouritesDAO dao,
                                                        RecordingPresenter presenter) {
         AddFavouriteInteractor add = new AddFavouriteInteractor(dao, presenter);
@@ -86,7 +90,9 @@ class FavouritesInteractorTest {
         return new FavouritesInteractor(add, remove, dao);
     }
 
-    /** Adding a new recipe saves it and the presenter gets the updated list. */
+    /**
+     * Adding a new recipe saves it and the presenter gets the updated list.
+     */
     @Test
     void addNewRecipeSucceeds() {
         InMemoryFavouritesDAO dao = new InMemoryFavouritesDAO();
@@ -110,7 +116,9 @@ class FavouritesInteractorTest {
         assertTrue(interactor.isFavourite(pasta));
     }
 
-    /** Removing a saved recipe deletes it and the presenter gets the updated list. */
+    /**
+     * Removing a saved recipe deletes it and the presenter gets the updated list.
+     */
     @Test
     void removeSavedRecipeSucceeds() {
         // Arrange: two favourites already saved (Pasta and Soup)
@@ -137,7 +145,9 @@ class FavouritesInteractorTest {
         assertFalse(interactor.isFavourite(pasta));
     }
 
-    /** Adding a recipe that is already a favourite is rejected and it is not added twice. */
+    /**
+     * Adding a recipe that is already a favourite is rejected and it is not added twice.
+     */
     @Test
     void addDuplicateRecipeFails() {
         // Adding Pasta (id 1) to the favorites already.
@@ -159,7 +169,9 @@ class FavouritesInteractorTest {
         assertEquals(1, dao.getAll().size());
     }
 
-    /** Removing when there are no favourites at all gives the "no favourites" message. */
+    /**
+     * Removing when there are no favourites at all gives the "no favourites" message.
+     */
     @Test
     void removeWithEmptyFavouritesFails() {
         // Arrange: no favourites at all

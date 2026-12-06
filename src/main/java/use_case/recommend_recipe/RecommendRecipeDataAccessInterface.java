@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface RecommendRecipeDataAccessInterface {
 
-  // Defines the method for retrieving candidate recipes.
-  List<Recipe> getRecipes(Pantry pantry)
-      throws IOException, InterruptedException;
+    // Defines the method for retrieving candidate recipes.
+    List<Recipe> getRecipes(Pantry pantry)
+            throws IOException, InterruptedException;
 }

@@ -18,8 +18,8 @@ import java.util.Map;
 /**
  * Saves favourite recipes to a JSON file, The format is:
  * { "favourites": [ { "id": ..., "title": "...", "calories": ...,
- *     "ingredients": ["..."], "missingIngredients": ["..."],
- *     "instructions": ["..."], "vegan": ... } ] }
+ * "ingredients": ["..."], "missingIngredients": ["..."],
+ * "instructions": ["..."], "vegan": ... } ] }
  */
 public class JsonFavouritesDataAccessObject implements FavouritesDataAccessInterface {
     private static final String FAVOURITES_KEY = "favourites";
@@ -86,8 +86,9 @@ public class JsonFavouritesDataAccessObject implements FavouritesDataAccessInter
             throw new RuntimeException("Could not save favourites file: " + filePath, exception);
         }
     }
+
     /**
-        Helper to turn a Recipe object into a valid JSONObject.
+     * Helper to turn a Recipe object into a valid JSONObject.
      */
     private JSONObject toJson(Recipe recipe) {
         JSONObject recipeJSONObject = new JSONObject();
@@ -104,7 +105,7 @@ public class JsonFavouritesDataAccessObject implements FavouritesDataAccessInter
     }
 
     /**
-     Helper to turn a JSONObject into a valid Recipe.
+     * Helper to turn a JSONObject into a valid Recipe.
      */
     private Recipe toRecipe(JSONObject json) {
         Double calories;

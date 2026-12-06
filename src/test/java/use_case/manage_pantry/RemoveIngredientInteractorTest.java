@@ -58,7 +58,9 @@ class RemoveIngredientInteractorTest {
         }
     }
 
-    /** Removing an ingredient that is in the pantry works, even if written with a capital letter. */
+    /**
+     * Removing an ingredient that is in the pantry works, even if written with a capital letter.
+     */
     @Test
     void removeExistingIngredientSucceeds() {
         // Arrange: pantry with the ingredients: milk and rice
@@ -88,7 +90,9 @@ class RemoveIngredientInteractorTest {
         assertEquals(1, dao.saveCount);
     }
 
-    /** Removing the last ingredient leaves the pantry empty. */
+    /**
+     * Removing the last ingredient leaves the pantry empty.
+     */
     @Test
     void removeLastIngredientLeavesPantryEmpty() {
         // Arrange: pantry with only the ingredient: milk
@@ -112,7 +116,9 @@ class RemoveIngredientInteractorTest {
         assertEquals(1, dao.saveCount);
     }
 
-    /** Removing something that is not in the pantry is rejected and nothing is saved. */
+    /**
+     * Removing something that is not in the pantry is rejected and nothing is saved.
+     */
     @Test
     void removeMissingIngredientFails() {
         // Arrange: pantry with only the ingredient: MILK
@@ -136,7 +142,9 @@ class RemoveIngredientInteractorTest {
         assertEquals(0, dao.saveCount);
     }
 
-    /** A blank name is rejected and nothing is saved. */
+    /**
+     * A blank name is rejected and nothing is saved.
+     */
     @Test
     void blankNameFails() {
         // Arrange: empty pantry

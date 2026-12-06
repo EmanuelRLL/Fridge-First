@@ -2,18 +2,18 @@ package use_case.set_preferences;
 
 import entity.DietaryPreferences;
 
-public class setPreferencesInteractor implements setPreferencesInputBoundary {
-    private final preferencesDataAccessInterface dataAccess;
-    private final setPreferencesOutputBoundary presenter;
+public class SetPreferencesInteractor implements SetPreferencesInputBoundary {
+    private final PreferencesDataAccessInterface dataAccess;
+    private final SetPreferencesOutputBoundary presenter;
 
-    public setPreferencesInteractor(preferencesDataAccessInterface dataAccess,
-                                    setPreferencesOutputBoundary presenter) {
+    public SetPreferencesInteractor(PreferencesDataAccessInterface dataAccess,
+                                    SetPreferencesOutputBoundary presenter) {
         this.dataAccess = dataAccess;
         this.presenter = presenter;
     }
 
     @Override
-    public void execute(setPreferencesInputData in) {
+    public void execute(SetPreferencesInputData in) {
         int min;
         int max;
         try {
@@ -24,15 +24,17 @@ public class setPreferencesInteractor implements setPreferencesInputBoundary {
             return;
         }
 
-        DietaryPreferences prefs = new DietaryPreferences(in.getAllergies(), in.isVegan(), min, max);
+        DietaryPreferences prefs =
+                new DietaryPreferences(in.getAllergies(), in.isVegan(), min, max);
 
         if (!prefs.isValidRange()) {
-            presenter.prepareFailView("Calories can't be negative, and min can't be greater than max.");
+            presenter.prepareFailView(
+                    "Calories can't be negative, and min can't be greater than max.");
             return;
         }
 
         dataAccess.savePreferences(prefs);
-        presenter.prepareSuccessView(new setPreferencesOutputData(
+        presenter.prepareSuccessView(new SetPreferencesOutputData(
                 prefs.getAllergies(), prefs.isVegan(),
                 prefs.getMinCalories(), prefs.getMaxCalories()));
     }

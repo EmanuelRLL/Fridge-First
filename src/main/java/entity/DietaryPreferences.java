@@ -1,6 +1,8 @@
 package entity;
 
-import java.util.*;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Set;
 
 public class DietaryPreferences implements DietaryRestrictions {
     private final Set<String> allergies = new HashSet<>();
@@ -22,7 +24,9 @@ public class DietaryPreferences implements DietaryRestrictions {
         return minCalories >= 0 && maxCalories >= 0 && minCalories <= maxCalories;
     }
 
-    /** Substring match, so "peanut" catches "peanut butter". */
+    /**
+     * Substring match, so "peanut" catches "peanut butter".
+     */
     public boolean isAllergicTo(Ingredient ingredient) {
         for (String a : allergies) {
             if (ingredient.getName().contains(a)) {
@@ -32,9 +36,13 @@ public class DietaryPreferences implements DietaryRestrictions {
         return false;
     }
 
-    /** Policy: recipes with unknown calories are allowed (UI can flag them). */
+    /**
+     * Policy: recipes with unknown calories are allowed (UI can flag them).
+     */
     public boolean allowsCalories(Recipe recipe) {
-        if (!recipe.hasCalories()) return true;
+        if (!recipe.hasCalories()) {
+            return true;
+        }
         // Changed to double to support decimal calories
         double c = recipe.getCalories();
         return c >= minCalories && c <= maxCalories;
@@ -43,16 +51,20 @@ public class DietaryPreferences implements DietaryRestrictions {
     public Set<String> getAllergies() {
         return new HashSet<>(allergies);
     }
+
     @Override
     public Set<String> getRestrictions() {
         return new HashSet<>(allergies);
     }
+
     public boolean isVegan() {
         return vegan;
     }
+
     public int getMinCalories() {
         return minCalories;
     }
+
     public int getMaxCalories() {
         return maxCalories;
     }

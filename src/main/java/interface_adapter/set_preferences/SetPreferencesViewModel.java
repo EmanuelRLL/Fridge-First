@@ -3,16 +3,17 @@ package interface_adapter.set_preferences;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 
-public class setPreferencesViewModel {
+public class SetPreferencesViewModel {
     public static final String PROPERTY = "state";
 
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
-    private setPreferencesState state = new setPreferencesState();
+    private SetPreferencesState state = new SetPreferencesState();
 
-    public setPreferencesState getState() {
+    public SetPreferencesState getState() {
         return state;
     }
-    public void setState(setPreferencesState state) {
+
+    public void setState(SetPreferencesState state) {
         this.state = state;
     }
 

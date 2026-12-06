@@ -9,7 +9,9 @@ public class FavouritesViewModel {
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
     private final FavouritesState state = new FavouritesState();
 
-    public FavouritesState getState() { return state; }
+    public FavouritesState getState() {
+        return state;
+    }
 
     public void firePropertyChanged() {
         support.firePropertyChange(PROPERTY, null, state);

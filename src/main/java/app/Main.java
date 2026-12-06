@@ -1,37 +1,52 @@
 package app;
-import entity.Recipe;
-import interface_adapter.recommend_recipe.*;
-import use_case.recommend_recipe.*;
-import view.RecommendRecipeView;
-import data_access.SpoonacularRecipeDataAccessObject;
 
-import data_access.JsonFavouritesDataAccessObject;
-
-import data_access.JsonPantryDataAccessObject;
 import data_access.FilePreferencesDataAccessObject;
-
+import data_access.JsonFavouritesDataAccessObject;
+import data_access.JsonPantryDataAccessObject;
+import data_access.SpoonacularRecipeDataAccessObject;
 import entity.DietaryPreferences;
 import entity.Ingredient;
-
+import entity.Recipe;
 import interface_adapter.manage_favourites.FavouritesController;
 import interface_adapter.manage_favourites.FavouritesPresenter;
 import interface_adapter.manage_favourites.FavouritesViewModel;
-import interface_adapter.manage_pantry.*;
-import interface_adapter.set_preferences.*;
-
+import interface_adapter.manage_pantry.AddIngredientController;
+import interface_adapter.manage_pantry.AddIngredientPresenter;
+import interface_adapter.manage_pantry.PantryViewModel;
+import interface_adapter.manage_pantry.RemoveIngredientController;
+import interface_adapter.manage_pantry.RemoveIngredientPresenter;
+import interface_adapter.recommend_recipe.RecommendRecipeController;
+import interface_adapter.recommend_recipe.RecommendRecipePresenter;
+import interface_adapter.recommend_recipe.RecommendRecipeViewModel;
+import interface_adapter.set_preferences.SetPreferencesViewModel;
+import interface_adapter.set_preferences.SetPreferencesController;
+import interface_adapter.set_preferences.SetPreferencesPresenter;
 import use_case.manage_favourites.AddFavouriteInteractor;
 import use_case.manage_favourites.FavouritesInputBoundary;
 import use_case.manage_favourites.FavouritesInteractor;
 import use_case.manage_favourites.RemoveFavouriteInteractor;
-import use_case.manage_pantry.*;
-import use_case.set_preferences.*;
-
+import use_case.manage_pantry.AddIngredientInputBoundary;
+import use_case.manage_pantry.AddIngredientInteractor;
+import use_case.manage_pantry.RemoveIngredientInputBoundary;
+import use_case.manage_pantry.RemoveIngredientInteractor;
+import use_case.recommend_recipe.RecommendRecipeInputBoundary;
+import use_case.recommend_recipe.RecommendRecipeInteractor;
+import use_case.set_preferences.SetPreferencesInputBoundary;
+import use_case.set_preferences.SetPreferencesInteractor;
 import view.FavouritesView;
 import view.PantryView;
-import view.set_preferences.setPreferencesView;
+import view.RecommendRecipeView;
+import view.set_preferences.SetPreferencesView;
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTabbedPane;
+import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
+import java.awt.BorderLayout;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -93,20 +108,20 @@ public class Main {
     // Initializes the dietary preferences use case and view.
     private static JPanel startPreferences() {
 
-        setPreferencesViewModel viewModel =
-                new setPreferencesViewModel();
+        SetPreferencesViewModel viewModel =
+                new SetPreferencesViewModel();
 
-        setPreferencesView view =
-                new setPreferencesView(viewModel);
+        SetPreferencesView view =
+                new SetPreferencesView(viewModel);
 
         // Connect the presenter, interactor and controller.
-        setPreferencesPresenter presenter =
-                new setPreferencesPresenter(viewModel);
+        SetPreferencesPresenter presenter =
+                new SetPreferencesPresenter(viewModel);
 
-        setPreferencesInputBoundary interactor =
-                new setPreferencesInteractor(preferencesDAO, presenter);
+        SetPreferencesInputBoundary interactor =
+                new SetPreferencesInteractor(preferencesDAO, presenter);
 
-        view.setController(new setPreferencesController(interactor));
+        view.setController(new SetPreferencesController(interactor));
 
         // Load previously saved preferences.
         DietaryPreferences saved = preferencesDAO.getPreferences();
@@ -160,6 +175,7 @@ public class Main {
 
         return view;
     }
+
     private static JPanel startRecommendRecipe() {
 
         // Create the view model and view.

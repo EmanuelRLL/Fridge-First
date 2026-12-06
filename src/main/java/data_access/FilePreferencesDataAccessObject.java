@@ -1,9 +1,12 @@
 package data_access;
 
 import entity.DietaryPreferences;
-import use_case.set_preferences.preferencesDataAccessInterface;
+import use_case.set_preferences.PreferencesDataAccessInterface;
 
-import java.io.*;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.HashSet;
 import java.util.Properties;
 import java.util.Set;
@@ -12,7 +15,7 @@ import java.util.Set;
  * Saves and retrieves dietary preferences using a properties file.
  */
 public class FilePreferencesDataAccessObject
-        implements preferencesDataAccessInterface {
+        implements PreferencesDataAccessInterface {
 
     private final String filePath;
 
