@@ -111,4 +111,7 @@ public class FavouritesView extends JPanel implements PropertyChangeListener {
         messageLabel.setText(s.getMessage().isEmpty() ? " " : s.getMessage());
         errorLabel.setText(s.getError().isEmpty() ? " " : s.getError());
     }
+    public void setSelectedRecipe(Recipe recipe) {
+        this.selectedRecipe = recipe;
+    }
 }
