@@ -1,4 +1,5 @@
 package app;
+import entity.Recipe;
 import interface_adapter.recommend_recipe.*;
 import use_case.recommend_recipe.*;
 import view.RecommendRecipeView;
@@ -34,7 +35,10 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class Main {
+    private static RecommendRecipeView recommendRecipeView;
+    private static FavouritesView favouritesView;
 
     private static final JsonPantryDataAccessObject pantryDAO =
             new JsonPantryDataAccessObject("pantry.json");
@@ -124,7 +128,9 @@ public class Main {
 
         // Create the view model and view.
         FavouritesViewModel viewModel = new FavouritesViewModel();
-        FavouritesView view = new FavouritesView(viewModel);
+        favouritesView = new FavouritesView(viewModel);
+
+        FavouritesView view = favouritesView;
 
         // Create the presenter.
         FavouritesPresenter presenter =
@@ -158,8 +164,9 @@ public class Main {
         RecommendRecipeViewModel viewModel =
                 new RecommendRecipeViewModel();
 
-        RecommendRecipeView view =
-                new RecommendRecipeView(viewModel);
+        recommendRecipeView = new RecommendRecipeView(viewModel);
+
+        RecommendRecipeView view = recommendRecipeView;
 
         // Create the presenter.
         RecommendRecipePresenter presenter =
@@ -245,6 +252,17 @@ public class Main {
             tabs.addTab("Preferences", startPreferences());
             tabs.addTab("Favourites", startFavourites());
             tabs.addTab("Recommend Recipe", startRecommendRecipe());
+            // Transfer the selected recipe when opening the Favourites tab.
+            tabs.addChangeListener(e -> {
+
+                if (tabs.getSelectedComponent() == favouritesView) {
+
+                    Recipe selectedRecipe =
+                            recommendRecipeView.getSelectedRecipe();
+
+                    favouritesView.setSelectedRecipe(selectedRecipe);
+                }
+            });
 
             frame.setContentPane(tabs);
             frame.setSize(600, 500);
