@@ -6,12 +6,16 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SetPreferencesInteractorTest {
 
     // Fake DAO
-    static class FakeDao implements preferencesDataAccessInterface {
+    static class FakeDao implements PreferencesDataAccessInterface {
 
         DietaryPreferences saved;
         int saveCount = 0;
@@ -29,13 +33,13 @@ class SetPreferencesInteractorTest {
     }
 
     // Fake Presenter
-    static class FakePresenter implements setPreferencesOutputBoundary {
+    static class FakePresenter implements SetPreferencesOutputBoundary {
 
-        setPreferencesOutputData success;
+        SetPreferencesOutputData success;
         String error;
 
         @Override
-        public void prepareSuccessView(setPreferencesOutputData d) {
+        public void prepareSuccessView(SetPreferencesOutputData d) {
             success = d;
             error = null;
         }
@@ -49,20 +53,20 @@ class SetPreferencesInteractorTest {
 
     private FakeDao dao;
     private FakePresenter presenter;
-    private setPreferencesInteractor interactor;
+    private SetPreferencesInteractor interactor;
 
     @BeforeEach
     void setUp() {
         dao = new FakeDao();
         presenter = new FakePresenter();
-        interactor = new setPreferencesInteractor(dao, presenter);
+        interactor = new SetPreferencesInteractor(dao, presenter);
     }
 
     private void run(Set<String> allergies, boolean vegan,
                      String min, String max) {
 
-        setPreferencesInputData inputData =
-                new setPreferencesInputData(allergies, vegan, min, max);
+        SetPreferencesInputData inputData =
+                new SetPreferencesInputData(allergies, vegan, min, max);
 
         interactor.execute(inputData);
     }

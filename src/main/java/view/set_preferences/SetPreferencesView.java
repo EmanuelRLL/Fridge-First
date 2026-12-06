@@ -1,19 +1,24 @@
 package view.set_preferences;
 
-import interface_adapter.set_preferences.setPreferencesController;
-import interface_adapter.set_preferences.setPreferencesState;
-import interface_adapter.set_preferences.setPreferencesViewModel;
+import interface_adapter.set_preferences.SetPreferencesViewModel;
+import interface_adapter.set_preferences.SetPreferencesController;
+import interface_adapter.set_preferences.SetPreferencesState;
 
-import javax.swing.*;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.HashSet;
 import java.util.Set;
 
-public class setPreferencesView extends JPanel implements PropertyChangeListener {
+public class SetPreferencesView extends JPanel implements PropertyChangeListener {
 
-    private final setPreferencesViewModel viewModel;
-    private setPreferencesController controller;
+    private final SetPreferencesViewModel viewModel;
+    private SetPreferencesController controller;
 
     private final JCheckBox dairyBox = new JCheckBox("Dairy");
     private final JCheckBox eggBox = new JCheckBox("Egg");
@@ -32,7 +37,7 @@ public class setPreferencesView extends JPanel implements PropertyChangeListener
     private final JLabel errorLabel = new JLabel();
     private final JLabel messageLabel = new JLabel();
 
-    public setPreferencesView(setPreferencesViewModel viewModel) {
+    public SetPreferencesView(SetPreferencesViewModel viewModel) {
         this.viewModel = viewModel;
         viewModel.addPropertyChangeListener(this);
 
@@ -63,7 +68,7 @@ public class setPreferencesView extends JPanel implements PropertyChangeListener
         saveButton.addActionListener(e -> onSave());
     }
 
-    public void setController(setPreferencesController controller) {
+    public void setController(SetPreferencesController controller) {
         this.controller = controller;
     }
 
@@ -108,14 +113,11 @@ public class setPreferencesView extends JPanel implements PropertyChangeListener
 
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
-        setPreferencesState state = viewModel.getState();
+        SetPreferencesState state = viewModel.getState();
 
         errorLabel.setText(state.getError());
         messageLabel.setText(state.getMessage());
     }
-    /**
-     * Displays previously saved dietary preferences.
-     */
     /**
      * Displays previously saved dietary preferences.
      */

@@ -1,18 +1,18 @@
 package interface_adapter.set_preferences;
 
-import use_case.set_preferences.setPreferencesOutputBoundary;
-import use_case.set_preferences.setPreferencesOutputData;
+import use_case.set_preferences.SetPreferencesOutputBoundary;
+import use_case.set_preferences.SetPreferencesOutputData;
 
-public class setPreferencesPresenter implements setPreferencesOutputBoundary {
-    private final setPreferencesViewModel viewModel;
+public class SetPreferencesPresenter implements SetPreferencesOutputBoundary {
+    private final SetPreferencesViewModel viewModel;
 
-    public setPreferencesPresenter(setPreferencesViewModel viewModel) {
+    public SetPreferencesPresenter(SetPreferencesViewModel viewModel) {
         this.viewModel = viewModel;
     }
 
     @Override
-    public void prepareSuccessView(setPreferencesOutputData d) {
-        setPreferencesState s = viewModel.getState();
+    public void prepareSuccessView(SetPreferencesOutputData d) {
+        SetPreferencesState s = viewModel.getState();
         s.setAllergies(d.getAllergies());
         s.setVegan(d.isVegan());
         s.setMinCalories(String.valueOf(d.getMinCalories()));
@@ -24,7 +24,7 @@ public class setPreferencesPresenter implements setPreferencesOutputBoundary {
 
     @Override
     public void prepareFailView(String error) {
-        setPreferencesState s = viewModel.getState();
+        SetPreferencesState s = viewModel.getState();
         s.setMessage("");
         s.setError(error);
         viewModel.firePropertyChanged();

@@ -2,7 +2,8 @@ package use_case.set_preferences;
 
 import entity.DietaryPreferences;
 
-public interface preferencesDataAccessInterface {
+public interface PreferencesDataAccessInterface {
     DietaryPreferences getPreferences();
+
     void savePreferences(DietaryPreferences preferences);
 }

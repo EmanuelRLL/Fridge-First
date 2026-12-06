@@ -2,15 +2,16 @@ package use_case.set_preferences;
 
 import java.util.Set;
 
-public class setPreferencesInputData {
+public class SetPreferencesOutputData {
     private final Set<String> allergies;
     private final boolean vegan;
-    private final String minCalories;
-    private final String maxCalories;
+    private final int minCalories;
+    private final int maxCalories;
 
-    public setPreferencesInputData(Set<String> allergies, boolean vegan, String minCalories,String maxCalories){
-        this.allergies=allergies;
-        this.vegan =vegan;
+    public SetPreferencesOutputData(Set<String> allergies, boolean vegan,
+                                    int minCalories, int maxCalories) {
+        this.allergies = allergies;
+        this.vegan = vegan;
         this.minCalories = minCalories;
         this.maxCalories = maxCalories;
     }
@@ -18,14 +19,16 @@ public class setPreferencesInputData {
     public Set<String> getAllergies() {
         return allergies;
     }
+
     public boolean isVegan() {
         return vegan;
     }
-    public String getMinCalories() {
+
+    public int getMinCalories() {
         return minCalories;
     }
-    public String getMaxCalories() {
+
+    public int getMaxCalories() {
         return maxCalories;
     }
-
 }

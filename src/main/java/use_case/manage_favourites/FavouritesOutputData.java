@@ -19,7 +19,15 @@ public class FavouritesOutputData {
         this.favourites = new ArrayList<>(favourites);
     }
 
-    public String getAction() { return action; }
-    public Recipe getChanged() { return changed; }
-    public List<Recipe> getFavourites() { return new ArrayList<>(favourites); }
+    public String getAction() {
+        return action;
+    }
+
+    public Recipe getChanged() {
+        return changed;
+    }
+
+    public List<Recipe> getFavourites() {
+        return new ArrayList<>(favourites);
+    }
 }

@@ -19,10 +19,12 @@ public class JsonPantryDataAccessObject implements ManagePantryDataAccessInterfa
     private static final String PANTRY_KEY = "pantry";
     private final Path filePath;
     private final Pantry pantry = new Pantry();
+
     public JsonPantryDataAccessObject(String filePath) {
         this.filePath = Paths.get(filePath);
         load();
     }
+
     private void load() {
         if (!Files.exists(filePath)) {
             return;
@@ -40,10 +42,12 @@ public class JsonPantryDataAccessObject implements ManagePantryDataAccessInterfa
             throw new RuntimeException("Could not read pantry file: " + filePath, e);
         }
     }
+
     @Override
     public Pantry getPantry() {
         return pantry;
     }
+
     @Override
     public void savePantry(Pantry pantry) {
         JSONArray names = new JSONArray();

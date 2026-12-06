@@ -25,14 +25,18 @@ public class FavouritesController {
         run(new RemoveFavouriteCommand(favouritesInteractor, recipe));
     }
 
-    /** Undoes the most recent add or remove. Does nothing if there is nothing to undo. */
+    /**
+     * Undoes the most recent add or remove. Does nothing if there is nothing to undo.
+     */
     public void undo() {
         if (!history.isEmpty()) {
             history.pop().undo();
         }
     }
 
-    /** Returns true if it's even possible to undo.*/
+    /**
+     * Returns true if it's even possible to undo.
+     */
     public boolean canUndo() {
         return !history.isEmpty();
     }

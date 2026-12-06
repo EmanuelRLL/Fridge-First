@@ -19,24 +19,31 @@ public class User {
     public boolean addFavouriteRecipe(Recipe targetRecipe) {
         return favouriteRecipes.add(targetRecipe);
     }
+
     public boolean removeFavouriteRecipe(Recipe targetRecipe) {
         return favouriteRecipes.remove(targetRecipe);
     }
-    public boolean isFavouriteRecipe(Recipe targetRecipe){
+
+    public boolean isFavouriteRecipe(Recipe targetRecipe) {
         return favouriteRecipes.contains(targetRecipe);
     }
+
     public void setDietaryPreferences(DietaryPreferences dietaryPreferences) {
         this.dietaryPreferences = dietaryPreferences;
     }
+
     public String getUsername() {
         return username;
     }
+
     public Pantry getPantry() {
         return pantry;
     }
+
     public DietaryPreferences getDietaryPreferences() {
         return dietaryPreferences;
     }
+
     public Set<Recipe> getFavouriteRecipes() {
         return favouriteRecipes;
     }

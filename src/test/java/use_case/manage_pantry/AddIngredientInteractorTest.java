@@ -57,7 +57,9 @@ class AddIngredientInteractorTest {
         }
     }
 
-    /** Adding a new ingredient works, and the name gets trimmed + lowercased. */
+    /**
+     * Adding a new ingredient works, and the name gets trimmed + lowercased.
+     */
     @Test
     void addNewIngredientSucceeds() {
         // Arrange: empty pantry
@@ -80,7 +82,9 @@ class AddIngredientInteractorTest {
         assertEquals(1, dao.saveCount);
     }
 
-    /** A blank name is rejected and nothing is saved. */
+    /**
+     * A blank name is rejected and nothing is saved.
+     */
     @Test
     void blankNameFails() {
         // Arrange: empty pantry
@@ -100,7 +104,9 @@ class AddIngredientInteractorTest {
         assertEquals(0, dao.saveCount);
     }
 
-    /** Adding something already in the pantry is rejected, even with different spaces/case. */
+    /**
+     * Adding something already in the pantry is rejected, even with different spaces/case.
+     */
     @Test
     void duplicateIngredientFails() {
         // Arrange: pantry with already the ingredient: MILK
