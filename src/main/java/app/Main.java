@@ -156,7 +156,11 @@ public class Main {
 
         view.setController(controller);
 
+        viewModel.getState().setFavourites(favouritesDAO.getAll());
+        viewModel.firePropertyChanged();
+
         return view;
+
     }
     private static JPanel startRecommendRecipe() {
 
